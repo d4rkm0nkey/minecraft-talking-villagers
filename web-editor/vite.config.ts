@@ -16,7 +16,8 @@ export default defineConfig({
   server: {
     fs: { allow: [".."] },
   },
-  worker: { format: "es" },
+  // the worker bundle has its own plugin pipeline: without svelte() runes in imported .svelte.ts modules stay uncompiled
+  worker: { format: "es", plugins: () => [svelte()] },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
